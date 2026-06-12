@@ -5,6 +5,7 @@ from fastapi import FastAPI
 
 from app.config import settings
 from app.database import close_connections, get_database
+from app.routers.admin import router as admin_router
 from app.routers.embeddings import router as embeddings_router
 from app.routers.health import router as health_router
 from app.services.embedding_service import ensure_indexes
@@ -23,6 +24,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 app.include_router(health_router)
 app.include_router(embeddings_router)
+app.include_router(admin_router)
 
 
 if __name__ == "__main__":
